@@ -38,8 +38,25 @@ async fn main() -> std::io::Result<()> {
             Err(e)    => eprintln!("[{}/{}] send error: {}", i, message_count, e),
         }
 
-        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
-    }
+        let mut buf = vec![0u8; 1024];
+        let received = socket.recv(&mut buf).await?; // Wait for response
+        buf.truncate(received);
+
+        let response = network_packages::deserialize_package(buf);
+        let response = match response {
+            Some(pkg) => pkg,
+            None => {
+                eprintln!("Failed to deserialize response");
+                continue;
+            }            
+        };
+        if let Some(msg) = response.as_any().downcast_ref::<MessagePackage>() {
+            println!("Response body: {}", msg.body());
+        } else {
+        eprintln!("Unexpected package type: {}", response.package_type());
+        }
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        }
 
     println!("Done.");
     Ok(())

@@ -204,20 +204,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "text_messages"
-version = "0.1.0"
-dependencies = [
- "bincode",
- "network_packages",
- "serde",
-]
-
-[[package]]
 name = "tick_client"
 version = "0.1.0"
 dependencies = [
  "network_packages",
- "text_messages",
  "tokio",
 ]
 

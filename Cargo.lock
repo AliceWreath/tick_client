@@ -41,9 +41,9 @@ dependencies = [
 
 [[package]]
 name = "libc"
-version = "0.2.183"
+version = "0.2.185"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5b646652bf6661599e1da8901b3b9522896f01e736bad5f723fe7a3a27f899d"
+checksum = "52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f"
 
 [[package]]
 name = "lock_api"
@@ -66,12 +66,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "movement_packages"
+version = "0.1.0"
+dependencies = [
+ "bincode",
+ "libc",
+ "network_packages",
+ "serde",
+]
+
+[[package]]
 name = "network_packages"
 version = "0.1.0"
 dependencies = [
  "bincode",
+ "libc",
  "serde",
  "tokio",
+]
+
+[[package]]
+name = "package_builder"
+version = "0.1.0"
+dependencies = [
+ "bincode",
+ "serde",
 ]
 
 [[package]]
@@ -207,7 +226,9 @@ dependencies = [
 name = "tick_client"
 version = "0.1.0"
 dependencies = [
+ "movement_packages",
  "network_packages",
+ "package_builder",
  "tokio",
 ]
 

@@ -6,3 +6,5 @@ edition = "2024"
 [dependencies]
 tokio = { version = "1.50.0", features = ["full"] }
 network_packages = { path = "../network_packages" }
+movement_packages = { path = "../movement_packages" }
+package_builder = { path = "../package_builder" }

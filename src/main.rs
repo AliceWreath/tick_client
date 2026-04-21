@@ -1,10 +1,11 @@
 use std::sync::Arc;
 use tokio::net::UdpSocket;
 //use network_packages::*;
+use movement_packages::*;
 use package_builder::*;
 
 const DEFAULT_SERVER_ADDR: &str = "127.0.0.1:55555";
-const DEFAULT_MESSAGE_COUNT: usize = 1005;
+const DEFAULT_MESSAGE_COUNT: usize = 5;
 
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
@@ -64,12 +65,27 @@ async fn main() -> std::io::Result<()> {
             Err(e) => eprintln!("{e}"),
         }
 
+        let package = MovementNetworkPackageBuilder::default();
+        let package = package.add_inputs((0.23, -1.0), true, false, false).await;
+        let package = package.build();
+        let bytes = package.serialize();
+        match socket.send_to(&bytes, &addr).await {
+            Ok(bytes) => println!(
+                "[{}/{}] send {} bytes ({:#?})",
+                i,
+                message_count,
+                bytes,
+                t.elapsed()
+            ),
+            Err(e) => eprintln!("{e}"),
+        }
+
         let mut buf = vec![0u8; 1024];
         let (received, _) = socket.recv_from(&mut buf).await?;
         buf.truncate(received);
         let recv_package: NetworkPackage = NetworkPackage::default();
         let recv_package = recv_package.deserialize(&buf);
-        println!("{:?}", recv_package);
+        println!("received {received} bytes:\n {:#?}", recv_package);
     }
 
     println!("Done.");
